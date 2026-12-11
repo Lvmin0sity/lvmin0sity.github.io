@@ -1,0 +1,64 @@
+.orbital-study {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  isolation: isolate;
+  --orbit-line: #786789;
+  --orbit-guide: #aa9eb4;
+  --orbit-points: #73617f;
+  --orbit-note: #766482;
+  --orbit-aura: #c6b2de;
+  --orbit-pearl: #fffdfc;
+  --orbit-light: #f2eaf6;
+  --orbit-lilac: #ccbadf;
+  --orbit-shadow: #9d88b6;
+  --orbit-rim: #b3a1c6;
+}
+
+[data-theme="dark"] .orbital-study {
+  --orbit-line: #ad9abf;
+  --orbit-guide: #786987;
+  --orbit-points: #c9b5e0;
+  --orbit-note: #beaccd;
+  --orbit-aura: #56466d;
+  --orbit-pearl: #f5e9fc;
+  --orbit-light: #dacae5;
+  --orbit-lilac: #a18cb8;
+  --orbit-shadow: #6a557f;
+  --orbit-rim: #9c88b4;
+}
+
+.orbital-halo-colour { stop-color: var(--orbit-aura); }
+.orbital-pearl { stop-color: var(--orbit-pearl); }
+.orbital-light { stop-color: var(--orbit-light); }
+.orbital-lilac { stop-color: var(--orbit-lilac); }
+.orbital-shadow { stop-color: var(--orbit-shadow); }
+.orbital-rim { stop-color: var(--orbit-rim); }
+.orbital-stars, .orbital-glints, .orbital-marker { fill: var(--orbit-points); }
+.orbital-marker { stroke: none; }
+.orbital-guides { stroke: var(--orbit-guide); opacity: .77; }
+.orbital-lines { stroke: var(--orbit-line); }
+.orbital-grid { stroke: #776289; opacity: .33; }
+.orbital-limb { stroke: var(--orbit-line); opacity: .39; }
+.orbital-surface { opacity: .26; mix-blend-mode: multiply; }
+
+.orbital-annotation {
+  fill: var(--orbit-note);
+  stroke: var(--orbit-note);
+}
+.orbital-annotation path { fill: none; }
+.orbital-annotation text {
+  font: italic 12px Georgia, "Times New Roman", serif;
+  letter-spacing: .03em;
+}
+
+@keyframes orbital-starlight {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbital-twinkle { animation: orbital-starlight 8s ease-in-out infinite; }
+  .orbital-twinkle-late { animation-delay: -4.2s; }
+}
