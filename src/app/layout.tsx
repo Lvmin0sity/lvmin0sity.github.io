@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f9f8fa" }, { media: "(prefers-color-scheme: dark)", color: "#191821" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#fffdfa" }, { media: "(prefers-color-scheme: dark)", color: "#1a1815" }],
 };
 
 const themeScript = `try{var t=localStorage.getItem('lumi-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}`;

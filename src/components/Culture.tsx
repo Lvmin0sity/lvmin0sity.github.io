@@ -44,24 +44,24 @@ function LyreStudy() {
   );
 }
 
-function MindStudy() {
+function TempleStudy() {
   return (
     <>
-      <circle className="study-wash" cx="110" cy="62" r="38" />
-      <g className="study-ink">
-        {Array.from({ length: 22 }, (_, i) => (
-          <path key={i} d={`M${12 + i * 0.8} ${69 + i * 0.62}C${41 + i * 1.5} ${94 - i * 2.1} ${51 - i * 1.6} ${7 + i * 1.7} ${83 + i * 1.2} ${34 + i * 2.1}S${125 + i * 0.55} ${101 - i * 1.7} ${150 + i * 0.5} ${68 - i * 1.4}S${183 - i * 0.3} ${35 + i * 1.6} ${204 - i * 0.7} ${62 + i * 0.2}`} />
-        ))}
-      </g>
-      <path className="study-hairline" d="m33 28 22-8 13 3m92 64 12 6 24-10" />
-      {[[33, 28], [55, 20], [68, 23], [160, 87], [172, 93], [196, 83]].map(([cx, cy]) => (
-        <circle key={cx} cx={cx} cy={cy} r="1.5" className="study-point" />
+      <circle className="study-wash" cx="110" cy="55" r="43" />
+      <path className="study-hairline" d="M30 100h160M44 104h132M54 60h-9m130 0h-9" />
+      <path className="study-middle" d="m57 47 53-27 53 27zM62 48h96v7H62zM60 88h100v5H60zM54 93h112v6H54z" />
+      <path className="study-hairline" d="m76 43 34-17 34 17z" />
+      {[69, 91, 113, 135].map((x) => (
+        <g key={x} transform={`translate(${x} 0)`}>
+          <path className="study-near" d="M0 55h16v4H0zM2 59h12l-1 25H3zM0 84h16v4H0z" />
+          <path className="study-hairline" d="M6 62v19m4-19v19" />
+        </g>
       ))}
     </>
   );
 }
 
-const motifs = { worlds: WorldStudy, lyre: LyreStudy, mind: MindStudy };
+const motifs = { worlds: WorldStudy, lyre: LyreStudy, temple: TempleStudy };
 
 function CultureIllustration({ motif }: { motif: CultureMotif }) {
   const Drawing = motifs[motif];
@@ -76,15 +76,14 @@ export default function Culture({ content }: { content: CultureShowcaseContent }
   return (
     <section id="culture" tabIndex={-1} className="shell section-space culture-section" aria-labelledby="culture-title">
       <header className="showcase-header"><h2 id="culture-title">{content.title}</h2></header>
-      <div className="culture-list">
+      <ul className="culture-list">
         {content.entries.map((entry) => (
-          <article key={entry.motif} className="culture-entry">
+          <li key={entry.motif} className="culture-entry">
             <CultureIllustration motif={entry.motif} />
             <h3>{entry.title}</h3>
-            <p>{entry.body}</p>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

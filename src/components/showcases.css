@@ -1,8 +1,4 @@
 .showcase-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 2rem;
   margin-bottom: clamp(1.6rem, 3vw, 2.7rem);
 }
 .showcase-header h2 {
@@ -11,38 +7,14 @@
   letter-spacing: -.045em;
   color: var(--ink);
 }
-.showcase-header p,
-.hardware-description p,
-.culture-entry p {
-  margin: 0;
-  font-family: var(--sans);
-  line-height: 1.65;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-.showcase-header p {
-  max-width: 27rem;
-}
 .hardware-plate {
-  --plate-light: #f6f5f6;
-  --plate-metal: #e4e1e7;
-  --plate-window: #d8d1e5;
-  --plate-shade: #c2bdcd;
-  --plate-stroke: #777280;
-  --plate-board: #c9c1d4;
-  --plate-ground: #efedf3;
+  --plate-ground: #f1ece3;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 4px;
 }
 [data-theme="dark"] .hardware-plate {
-  --plate-light: #c5c1cf;
-  --plate-metal: #9c98a9;
-  --plate-window: #82758f;
-  --plate-shade: #686174;
-  --plate-stroke: #403a4a;
-  --plate-board: #a39aac;
-  --plate-ground: #292632;
+  --plate-ground: #2f291f;
 }
 .hardware-switches {
   display: flex;
@@ -84,35 +56,19 @@
 .hardware-image {
   display: grid;
   align-items: center;
+  min-width: 0;
+  padding: clamp(.75rem, 2vw, 1.4rem);
   border-right: 1px solid var(--line);
   background-color: var(--plate-ground);
   background-image: radial-gradient(color-mix(in srgb, var(--muted) 16%, transparent) .7px, transparent .8px);
   background-size: 10px 10px;
 }
-.hardware-art {
+.hardware-photo {
   display: block;
   width: 100%;
-  max-height: 25rem;
-  fill: none;
-  stroke: var(--plate-stroke);
+  height: clamp(16rem, 32vw, 23rem);
+  object-fit: contain;
 }
-.plate-guide {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: .85;
-  opacity: .52;
-}
-.plate-light { fill: var(--plate-light); }
-.plate-metal { fill: var(--plate-metal); }
-.plate-shade { fill: var(--plate-shade); }
-.plate-window { fill: var(--plate-window); }
-.plate-board { fill: var(--plate-board); }
-.plate-screw { fill: var(--plate-stroke); stroke: none; }
-.plate-detail, .plate-vent { fill: none; }
-.plate-vent { stroke-width: 2.5; opacity: .52; }
-.plate-grille { fill: none; stroke-width: 1; opacity: .35; }
-.plate-contours { fill: none; stroke-width: 1.1; opacity: .72; }
-.plate-key { fill: var(--plate-shade); stroke-width: .6; }
 .hardware-description {
   align-self: center;
   padding: clamp(1.5rem, 4vw, 3.2rem);
@@ -124,10 +80,7 @@
   letter-spacing: -.035em;
   color: var(--ink);
 }
-.hardware-description p {
-  margin-block: .85rem 1.4rem;
-}
-.hardware-description dl { margin: 0; }
+.hardware-description dl { margin: 1rem 0 0; }
 .hardware-description dl div {
   display: grid;
   grid-template-columns: minmax(6.3rem, .7fr) minmax(0, 1.6fr);
@@ -144,51 +97,51 @@
   color: var(--ink);
   font: 500 .94rem/1.45 var(--sans);
 }
-.culture-list { border-top: 1px solid var(--line); }
+.culture-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-block: 1px solid var(--line);
+}
 .culture-entry {
   display: grid;
-  align-items: center;
-  grid-template-columns: minmax(8rem, .78fr) minmax(8rem, .91fr) minmax(0, 2fr);
-  gap: clamp(1.5rem, 4vw, 3.7rem);
-  padding-block: clamp(1.5rem, 3.2vw, 2.8rem);
-  border-bottom: 1px solid var(--line);
+  justify-items: center;
+  align-content: center;
+  gap: .75rem;
+  padding: clamp(1.25rem, 3vw, 2.2rem) .75rem;
+  text-align: center;
 }
+.culture-entry + .culture-entry { border-inline-start: 1px solid var(--line); }
 .culture-study {
   width: 100%;
   max-width: 15rem;
   overflow: visible;
-  --study-ink: #777383;
-  --study-wash: #edebf2;
-  --study-far: #e1dde9;
-  --study-middle: #cfcadb;
-  --study-near: #bab2c9;
+  --study-ink: #796a55;
+  --study-wash: #f7f1e6;
+  --study-far: #ede0c9;
+  --study-middle: #ddc8a6;
+  --study-near: #c8af88;
 }
 .study-lyre {
-  --study-wash: #f0eae7;
-  --study-ink: #897b77;
-  --study-middle: #ded5ce;
-  --study-near: #d1c4bc;
-}
-.study-mind {
-  --study-wash: #e8edeb;
-  --study-ink: #81918d;
+  --study-wash: #f4edde;
+  --study-ink: #7e6949;
+  --study-middle: var(--wheat);
+  --study-near: #ceb181;
 }
 [data-theme="dark"] .culture-study {
-  --study-ink: #b9b1c7;
-  --study-wash: #302c38;
-  --study-far: #3d3745;
-  --study-middle: #484050;
-  --study-near: #584f62;
+  --study-ink: #c8b69a;
+  --study-wash: #2e281f;
+  --study-far: #403628;
+  --study-middle: #51432f;
+  --study-near: #675439;
 }
 [data-theme="dark"] .study-lyre {
-  --study-wash: #332f30;
-  --study-ink: #c8b5ad;
-  --study-middle: #5e514d;
-  --study-near: #786660;
-}
-[data-theme="dark"] .study-mind {
-  --study-wash: #2d3534;
-  --study-ink: #a5bcb5;
+  --study-wash: #322a1e;
+  --study-ink: var(--wheat);
+  --study-middle: #5d4a2f;
+  --study-near: #786040;
 }
 .study-wash { fill: var(--study-wash); }
 .study-hairline, .study-ink {
@@ -206,26 +159,15 @@
 .study-far { fill: var(--study-far); }
 .study-middle { fill: var(--study-middle); }
 .study-near { fill: var(--study-near); }
-.study-point { fill: var(--study-ink); }
 
 @media (max-width: 800px) {
   .hardware-spread { grid-template-columns: .95fr 1fr; }
   .hardware-description { padding: 1.5rem; }
-  .culture-entry {
-    grid-template-columns: minmax(7rem, .7fr) minmax(0, 2fr);
-    column-gap: 2rem;
-    row-gap: .6rem;
-  }
-  .culture-study { grid-row: span 2; }
-  .culture-entry h3 { align-self: end; }
-  .culture-entry p { grid-column: 2; }
 }
 @media (max-width: 650px) {
-  .showcase-header { display: block; }
-  .showcase-header p { margin-top: 1rem; max-width: 38rem; }
   .hardware-spread { grid-template-columns: 1fr; }
   .hardware-image { border-right: 0; border-bottom: 1px solid var(--line); }
-  .hardware-art { max-height: 17rem; }
+  .hardware-photo { height: clamp(13rem, 74vw, 20rem); }
   .hardware-switches {
     justify-content: center;
     padding-inline: .25rem;
@@ -236,20 +178,16 @@
     gap: .35rem;
     padding-inline: .4rem;
   }
+  .culture-list { grid-template-columns: minmax(0, 1fr); }
   .culture-entry {
-    grid-template-columns: minmax(0, 1fr) 6.25rem;
-    gap: .7rem 1rem;
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: 1rem;
+    padding: .8rem 0;
+    text-align: start;
   }
-  .culture-study {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .culture-entry h3 {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: center;
-  }
-  .culture-entry p { grid-column: 1 / -1; }
+  .culture-entry + .culture-entry { border-inline-start: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 360px) {
   .hardware-description dl div { grid-template-columns: 1fr; gap: .1rem; }

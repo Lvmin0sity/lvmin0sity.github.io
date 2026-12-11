@@ -1,9 +1,11 @@
+import type { StaticImageData } from "next/image";
+
 export interface KnowledgeTopic {
   id: string;
   title: string;
   description: string;
-  /** Position of the star, as percentages of the plot width and height. */
-  position: [number, number];
+  /** Horizontal and vertical plot percentages, followed by optional depth in scene units. */
+  position: [x: number, y: number, depth?: number];
 }
 
 export interface KnowledgeConnection {
@@ -28,20 +30,20 @@ interface HardwareGroup {
   id: HardwareView;
   label: string;
   title: string;
-  note: string;
+  photo: { image: StaticImageData; alt: string };
   items: HardwareItem[];
 }
 
 export interface HardwareShowcaseContent {
   title: string;
-  intro: string;
   groups: HardwareGroup[];
 }
 
-export type CultureMotif = "worlds" | "lyre" | "mind";
+export type CultureMotif = "worlds" | "lyre" | "temple";
 
 export interface CultureShowcaseContent {
   title: string;
-  entries: { motif: CultureMotif; title: string; body: string }[];
+  entries: { motif: CultureMotif; title: string }[];
 }
+
 

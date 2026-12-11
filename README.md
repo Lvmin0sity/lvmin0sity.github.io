@@ -1,6 +1,6 @@
 # Lumi · Personal Observatory
 
-A personal site built with Next.js, TypeScript, Tailwind CSS, Lucide, and original SVG illustrations. The knowledge constellation and hardware showcase run in the browser. CSS handles the ambient animation and honours the visitor’s reduced-motion setting.
+A personal site built with Next.js, TypeScript, Tailwind CSS, Lucide, Three.js, and original SVG illustrations. The knowledge constellation uses WebGL with an SVG fallback. Ambient motion respects the visitor’s reduced-motion setting.
 
 ## Run locally
 
@@ -19,16 +19,15 @@ Edit [src/content/site.ts](src/content/site.ts). The components read their perso
 
 | Setting | What it controls |
 | --- | --- |
-| `name`, `location`, `hero`, `about`, and `thinking` | The introduction and reflective writing |
+| `name`, `location`, `hero`, `about`, and `closing` | The introduction and closing note |
 | `title` and `description` | Page and social-sharing metadata |
 | `constellation.topics` and `constellation.connections` | Topic descriptions, positions, and cross-discipline links |
 | `hardware.groups` and `culture.entries` | Hardware specifications, games, and cultural interests |
-| `curious` | The list of open questions |
 | `visibility` | Which sections appear and which navigation links are shown |
 | `identity` | Pronouns and the text in the personal identity disclosure |
 | `footer` and `socialLinks` | The closing line and optional links supplied by you |
 
-Each constellation topic needs a unique `id` and a `position` as `[x, y]` percentages measured from the upper left. Connection endpoints reference those IDs. After moving or adding a topic, check its label at narrow widths. Hardware group IDs and culture motifs select the corresponding illustrations.
+Each constellation topic needs a unique `id` and a `position` as `[x, y, depth]`. The first two values are percentages measured from the upper left. Depth is optional and positive values bring the star closer to the camera. Connection endpoints reference those IDs. After moving or adding a topic, check its label at narrow widths. Hardware groups reference images in `src/assets/setup`. Culture motifs have built-in illustrations.
 
 Set `visibility.identity` to `false` to omit the identity section and the pronouns in the hero from the next export. The text remains in the source configuration until you delete or replace it there. You can keep `socialLinks` empty or add objects with a `label` and a full `url` for each link you want to share.
 

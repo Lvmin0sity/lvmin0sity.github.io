@@ -61,15 +61,15 @@ export default function OrbitalStudy() {
         <radialGradient id="orbital-sphere" cx=".32" cy=".25" r=".8">
           <stop className="orbital-pearl" />
           <stop className="orbital-light" offset=".36" />
-          <stop className="orbital-lilac" offset=".69" />
+          <stop className="orbital-wheat" offset=".69" />
           <stop className="orbital-shadow" offset=".91" />
           <stop className="orbital-rim" offset="1" />
         </radialGradient>
         <radialGradient id="orbital-moon" cx=".29" cy=".25" r=".78">
-          <stop stopColor="#eee4fe" />
-          <stop stopColor="#b4a1c9" offset=".48" />
-          <stop stopColor="#796886" offset=".85" />
-          <stop stopColor="#a79bad" offset="1" />
+          <stop className="orbital-light" />
+          <stop className="orbital-wheat" offset=".48" />
+          <stop className="orbital-shadow" offset=".85" />
+          <stop className="orbital-rim" offset="1" />
         </radialGradient>
         <filter id="orbital-grain" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" seed="32" stitchTiles="stitch" />
