@@ -121,7 +121,9 @@ export const site = {
     text: "This is what I’m interested in right now. If I come back to this in a year, I expect I’ll have a few edits.",
   },
   footer: "fist my bump.",
-  socialLinks: [] as { label: string; url: string }[],
+  socialLinks: [
+    {label: "Github", url: "https://github.com/Lvmin0sity"},
+  ] as { label: string; url: string }[],
 };
 
 export const navigation = [
