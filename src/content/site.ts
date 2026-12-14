@@ -15,7 +15,7 @@ export const site = {
   },
   identity: {
     pronouns: "She/they",
-    text: "I use she/they pronouns and place myself somewhere on the agender–demigirl spectrum.",
+    text: "I use she/they pronouns and identify as non-binary.",
   },
   visibility: {
     hero: true,
@@ -28,15 +28,15 @@ export const site = {
     footer: true,
   },
   about: [
-    "I’m a student of the sciences in Norway. My interests include physics, philosophy and building PCs.",
-    "Neurodiversity is a particular interest of mine, shaped by my own experience of neurodivergence.",
+    "I’m a student of the sciences in Norway. My interests include physics and science, philosophy and psychology and building PCs.",
+    "Neurodiversity is especially interesting to me, shaped by my own experience of neurodivergence.",
   ],
   constellation: {
     topics: [
       {
         id: "physics",
         title: "Physics",
-        description: "The basic principles that describe how the physical world behaves.",
+        description: "The  principles that describe how the physical world behaves.",
         position: [26, 31, 1.3],
       },
       {
@@ -80,7 +80,7 @@ export const site = {
         title: "Custom desktop PC",
         photo: { image: desktopPhoto, alt: "Inside my white desktop PC, with illuminated fans, a liquid cooler and a GeForce RTX graphics card." },
         items: [
-          { label: "Build", name: "White-themed custom desktop PC" },
+          { label: "Build", name: "White custom-built PC" },
           { label: "Processor", name: "AMD Ryzen 7 9800X3D" },
           { label: "Graphics", name: "NVIDIA GeForce RTX 5070" },
         ],
@@ -88,7 +88,7 @@ export const site = {
       {
         id: "display",
         label: "Display",
-        title: "Ultrawide OLED monitor",
+        title: "Odyssey OLED G8",
         photo: { image: displayPhoto, alt: "Samsung Odyssey OLED G8 ultrawide monitor on its stand, with feature icons below the screen." },
         items: [
           { label: "Monitor", name: "Odyssey OLED G8 Ultrawide G85SD" },
@@ -101,7 +101,7 @@ export const site = {
         title: "Portable devices",
         photo: { image: portablePhoto, alt: "An open MacBook Pro on a wooden surface by a window." },
         items: [
-          { label: "Laptop", name: "MacBook Pro with M1 Pro" },
+          { label: "Laptop", name: "MacBook Pro M1 Pro" },
           { label: "Phone", name: "iPhone 16 Pro" },
           { label: "Watch", name: "Apple Watch Series 10" },
         ],
@@ -120,7 +120,7 @@ export const site = {
     title: "For now",
     text: "This is what I’m interested in right now. If I come back to this in a year, I expect I’ll have a few edits.",
   },
-  footer: "Thanks for visiting.",
+  footer: "fist my bump.",
   socialLinks: [] as { label: string; url: string }[],
 };
 
